@@ -1,0 +1,25 @@
+#!/usr/bin/expect -f
+
+set timeout 30
+spawn eas login
+
+expect {
+    "Email or username" {
+        send "gees616\r"
+        exp_continue
+    }
+    "Password" {
+        send "rapPaj-8pidki-dogqyc\r"
+        exp_continue
+    }
+    "Logged in" {
+        exit 0
+    }
+    timeout {
+        puts "Timeout occurred"
+        exit 1
+    }
+    eof {
+        exit 0
+    }
+}
